@@ -8,7 +8,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.anmol.vinxa.feature.details.MeetingDetailsScreen
 import com.anmol.vinxa.feature.home.HomeScreen
+import com.anmol.vinxa.feature.recording.RecordingFlow
 import com.anmol.vinxa.feature.settings.SettingsScreen
 import kotlinx.serialization.Serializable
 
@@ -36,6 +38,20 @@ fun VinxaNavHost() {
         composable<SettingsRoute> {
             SettingsScreen(onBack = { nav.popBackStack() })
         }
-        // NewMeetingRoute and MeetingRoute destinations are added with P1.02 and P1.07.
+        composable<NewMeetingRoute> {
+            RecordingFlow(
+                onClose = { nav.popBackStack() },
+                onFinished = { id -> nav.navigate(MeetingRoute(id)) { popUpTo(HomeRoute) } },
+                onOpenSettings = { nav.navigate(SettingsRoute) },
+            )
+        }
+        composable<MeetingRoute> { entry ->
+            val route = entry.toRoute<MeetingRoute>()
+            MeetingDetailsScreen(
+                meetingId = route.meetingId,
+                onBack = { nav.popBackStack() },
+                onDeleted = { nav.popBackStack(HomeRoute, inclusive = false) },
+            )
+        }
     }
 }

@@ -6,7 +6,13 @@ import com.anmol.vinxa.core.audio.AudioSourceFactory
 import com.anmol.vinxa.core.audio.MicrophoneAudioSource
 import com.anmol.vinxa.core.database.MeetingDao
 import com.anmol.vinxa.core.database.VinxaDatabase
+import com.anmol.vinxa.core.intelligence.GeminiNotesProvider
+import com.anmol.vinxa.core.intelligence.NotesProvider
 import com.anmol.vinxa.core.security.CredentialStore
+import com.anmol.vinxa.core.transcription.GnaniBatchProvider
+import com.anmol.vinxa.core.transcription.GnaniRealtimeProvider
+import com.anmol.vinxa.core.transcription.LiveTranscriptionProvider
+import com.anmol.vinxa.core.transcription.RecordedTranscriptionProvider
 import com.anmol.vinxa.core.security.KeystoreCredentialStore
 import dagger.Binds
 import dagger.Module
@@ -45,6 +51,18 @@ object AppModule {
 
     @Provides
     fun clock(): Clock = Clock.systemUTC()
+
+    @Provides
+    @Singleton
+    fun liveProvider(client: OkHttpClient): LiveTranscriptionProvider = GnaniRealtimeProvider(client)
+
+    @Provides
+    @Singleton
+    fun recordedProvider(client: OkHttpClient): RecordedTranscriptionProvider = GnaniBatchProvider(client)
+
+    @Provides
+    @Singleton
+    fun notesProvider(client: OkHttpClient): NotesProvider = GeminiNotesProvider(client)
 }
 
 @Module

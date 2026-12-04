@@ -102,7 +102,7 @@ fun HomeScreen(
                     value = query,
                     onValueChange = viewModel::onQueryChange,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.screen, vertical = Spacing.md),
-                    placeholder = { Text("Search titles, notes and transcripts") },
+                    placeholder = { Text("Search meetings", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
