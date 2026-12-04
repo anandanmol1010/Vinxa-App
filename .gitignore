@@ -1,0 +1,30 @@
+# Gradle / build
+.gradle/
+build/
+/app/build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+!/docs/**/*.apk
+
+# Local configuration and secrets (never commit)
+local.properties
+*.jks
+*.keystore
+secrets.properties
+.env
+.env.*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Test output and local recordings (private meeting data must never be committed)
+/test-results/
+*.hprof
+/recordings/
